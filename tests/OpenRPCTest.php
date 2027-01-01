@@ -43,7 +43,7 @@ use PSX\OpenRPC\OpenRPC;
  */
 class OpenRPCTest extends TestCase
 {
-    public function testModel()
+    public function testModel(): void
     {
         $license = new License();
         $license->setName('MIT');
@@ -136,13 +136,12 @@ class OpenRPCTest extends TestCase
         $openRPC->setMethods($methods);
         $openRPC->setComponents($components);
 
-        $actual = json_encode($openRPC, JSON_PRETTY_PRINT);
-        $expect = file_get_contents(__DIR__ . '/resources/openrpc.json');
+        $actual = json_encode($openRPC, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
 
-        $this->assertJsonStringEqualsJsonString($expect, $actual, $actual);
+        $this->assertJsonStringEqualsJsonFile(__DIR__ . '/resources/openrpc.json', $actual, $actual);
     }
 
-    public function testModelSimple()
+    public function testModelSimple(): void
     {
         $license = new License();
         $license->setName('MIT');
@@ -207,9 +206,8 @@ class OpenRPCTest extends TestCase
         $openRPC->setMethods($methods);
         $openRPC->setComponents($components);
 
-        $actual = json_encode($openRPC, JSON_PRETTY_PRINT);
-        $expect = file_get_contents(__DIR__ . '/resources/openrpc_simple.json');
+        $actual = json_encode($openRPC, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
 
-        $this->assertJsonStringEqualsJsonString($expect, $actual, $actual);
+        $this->assertJsonStringEqualsJsonFile(__DIR__ . '/resources/openrpc_simple.json', $actual, $actual);
     }
 }
