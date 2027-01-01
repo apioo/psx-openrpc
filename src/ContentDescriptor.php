@@ -4,7 +4,6 @@ declare(strict_types = 1);
 
 namespace PSX\OpenRPC;
 
-
 class ContentDescriptor implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     protected ?string $name = null;
@@ -13,54 +12,70 @@ class ContentDescriptor implements \JsonSerializable, \PSX\Record\RecordableInte
     protected ?bool $required = null;
     protected mixed $schema = null;
     protected ?bool $deprecated = null;
+
     public function setName(?string $name): void
     {
         $this->name = $name;
     }
+
     public function getName(): ?string
     {
         return $this->name;
     }
+
     public function setSummary(?string $summary): void
     {
         $this->summary = $summary;
     }
+
     public function getSummary(): ?string
     {
         return $this->summary;
     }
+
     public function setDescription(?string $description): void
     {
         $this->description = $description;
     }
+
     public function getDescription(): ?string
     {
         return $this->description;
     }
+
     public function setRequired(?bool $required): void
     {
         $this->required = $required;
     }
+
     public function getRequired(): ?bool
     {
         return $this->required;
     }
+
     public function setSchema(mixed $schema): void
     {
         $this->schema = $schema;
     }
+
     public function getSchema(): mixed
     {
         return $this->schema;
     }
+
     public function setDeprecated(?bool $deprecated): void
     {
         $this->deprecated = $deprecated;
     }
+
     public function getDeprecated(): ?bool
     {
         return $this->deprecated;
     }
+
+    /**
+     * @return \PSX\Record\RecordInterface<mixed>
+     */
     public function toRecord(): \PSX\Record\RecordInterface
     {
         /** @var \PSX\Record\Record<mixed> $record */
@@ -73,6 +88,7 @@ class ContentDescriptor implements \JsonSerializable, \PSX\Record\RecordableInte
         $record->put('deprecated', $this->deprecated);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

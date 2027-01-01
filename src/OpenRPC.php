@@ -11,32 +11,40 @@ class OpenRPC implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     protected ?string $openrpc = '1.3.0';
     protected ?\PSX\OpenAPI\Info $info = null;
+
     /**
      * @var array<\PSX\OpenAPI\Server>|null
      */
     protected ?array $servers = null;
+
     /**
      * @var array<Method>|null
      */
     protected ?array $methods = null;
+
     protected ?Components $components = null;
     protected ?\PSX\OpenAPI\ExternalDocs $externalDocs = null;
+
     public function setOpenrpc(?string $openrpc): void
     {
         $this->openrpc = $openrpc;
     }
+
     public function getOpenrpc(): ?string
     {
         return $this->openrpc;
     }
+
     public function setInfo(?\PSX\OpenAPI\Info $info): void
     {
         $this->info = $info;
     }
+
     public function getInfo(): ?\PSX\OpenAPI\Info
     {
         return $this->info;
     }
+
     /**
      * @param array<\PSX\OpenAPI\Server>|null $servers
      */
@@ -44,6 +52,7 @@ class OpenRPC implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         $this->servers = $servers;
     }
+
     /**
      * @return array<\PSX\OpenAPI\Server>|null
      */
@@ -51,6 +60,7 @@ class OpenRPC implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->servers;
     }
+
     /**
      * @param array<Method>|null $methods
      */
@@ -58,6 +68,7 @@ class OpenRPC implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         $this->methods = $methods;
     }
+
     /**
      * @return array<Method>|null
      */
@@ -65,22 +76,30 @@ class OpenRPC implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->methods;
     }
+
     public function setComponents(?Components $components): void
     {
         $this->components = $components;
     }
+
     public function getComponents(): ?Components
     {
         return $this->components;
     }
+
     public function setExternalDocs(?\PSX\OpenAPI\ExternalDocs $externalDocs): void
     {
         $this->externalDocs = $externalDocs;
     }
+
     public function getExternalDocs(): ?\PSX\OpenAPI\ExternalDocs
     {
         return $this->externalDocs;
     }
+
+    /**
+     * @return \PSX\Record\RecordInterface<mixed>
+     */
     public function toRecord(): \PSX\Record\RecordInterface
     {
         /** @var \PSX\Record\Record<mixed> $record */
@@ -93,6 +112,7 @@ class OpenRPC implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('externalDocs', $this->externalDocs);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

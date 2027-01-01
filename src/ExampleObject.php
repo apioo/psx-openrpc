@@ -14,46 +14,60 @@ class ExampleObject implements \JsonSerializable, \PSX\Record\RecordableInterfac
     protected ?string $description = null;
     protected mixed $value = null;
     protected ?string $externalValue = null;
+
     public function setName(?string $name): void
     {
         $this->name = $name;
     }
+
     public function getName(): ?string
     {
         return $this->name;
     }
+
     public function setSummary(?string $summary): void
     {
         $this->summary = $summary;
     }
+
     public function getSummary(): ?string
     {
         return $this->summary;
     }
+
     public function setDescription(?string $description): void
     {
         $this->description = $description;
     }
+
     public function getDescription(): ?string
     {
         return $this->description;
     }
+
     public function setValue(mixed $value): void
     {
         $this->value = $value;
     }
+
     public function getValue(): mixed
     {
         return $this->value;
     }
+
     public function setExternalValue(?string $externalValue): void
     {
         $this->externalValue = $externalValue;
     }
+
     public function getExternalValue(): ?string
     {
         return $this->externalValue;
     }
+
+    /**
+     * @return \PSX\Record\RecordInterface<mixed>
+     */
     public function toRecord(): \PSX\Record\RecordInterface
     {
         /** @var \PSX\Record\Record<mixed> $record */
@@ -65,6 +79,7 @@ class ExampleObject implements \JsonSerializable, \PSX\Record\RecordableInterfac
         $record->put('externalValue', $this->externalValue);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

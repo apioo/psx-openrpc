@@ -10,44 +10,56 @@ use PSX\Schema\Attribute\Description;
 class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     protected ?string $name = null;
+
     /**
      * @var array<\PSX\OpenAPI\Tag>|null
      */
     protected ?array $tags = null;
+
     protected ?string $summary = null;
     protected ?string $description = null;
     protected ?\PSX\OpenAPI\ExternalDocs $externalDocs = null;
+
     /**
      * @var array<ContentDescriptor>|null
      */
     protected ?array $params = null;
+
     protected ?ContentDescriptor $result = null;
     protected ?bool $deprecated = null;
+
     /**
      * @var array<\PSX\OpenAPI\Server>|null
      */
     protected ?array $servers = null;
+
     /**
      * @var array<Error>|null
      */
     protected ?array $errors = null;
+
     /**
      * @var array<Link>|null
      */
     protected ?array $links = null;
+
     protected ?string $paramStructure = null;
+
     /**
      * @var array<ExamplePairingObject>|null
      */
     protected ?array $examples = null;
+
     public function setName(?string $name): void
     {
         $this->name = $name;
     }
+
     public function getName(): ?string
     {
         return $this->name;
     }
+
     /**
      * @param array<\PSX\OpenAPI\Tag>|null $tags
      */
@@ -55,6 +67,7 @@ class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         $this->tags = $tags;
     }
+
     /**
      * @return array<\PSX\OpenAPI\Tag>|null
      */
@@ -62,30 +75,37 @@ class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->tags;
     }
+
     public function setSummary(?string $summary): void
     {
         $this->summary = $summary;
     }
+
     public function getSummary(): ?string
     {
         return $this->summary;
     }
+
     public function setDescription(?string $description): void
     {
         $this->description = $description;
     }
+
     public function getDescription(): ?string
     {
         return $this->description;
     }
+
     public function setExternalDocs(?\PSX\OpenAPI\ExternalDocs $externalDocs): void
     {
         $this->externalDocs = $externalDocs;
     }
+
     public function getExternalDocs(): ?\PSX\OpenAPI\ExternalDocs
     {
         return $this->externalDocs;
     }
+
     /**
      * @param array<ContentDescriptor>|null $params
      */
@@ -93,6 +113,7 @@ class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         $this->params = $params;
     }
+
     /**
      * @return array<ContentDescriptor>|null
      */
@@ -100,22 +121,27 @@ class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->params;
     }
+
     public function setResult(?ContentDescriptor $result): void
     {
         $this->result = $result;
     }
+
     public function getResult(): ?ContentDescriptor
     {
         return $this->result;
     }
+
     public function setDeprecated(?bool $deprecated): void
     {
         $this->deprecated = $deprecated;
     }
+
     public function getDeprecated(): ?bool
     {
         return $this->deprecated;
     }
+
     /**
      * @param array<\PSX\OpenAPI\Server>|null $servers
      */
@@ -123,6 +149,7 @@ class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         $this->servers = $servers;
     }
+
     /**
      * @return array<\PSX\OpenAPI\Server>|null
      */
@@ -130,6 +157,7 @@ class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->servers;
     }
+
     /**
      * @param array<Error>|null $errors
      */
@@ -137,6 +165,7 @@ class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         $this->errors = $errors;
     }
+
     /**
      * @return array<Error>|null
      */
@@ -144,6 +173,7 @@ class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->errors;
     }
+
     /**
      * @param array<Link>|null $links
      */
@@ -151,6 +181,7 @@ class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         $this->links = $links;
     }
+
     /**
      * @return array<Link>|null
      */
@@ -158,14 +189,17 @@ class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->links;
     }
+
     public function setParamStructure(?string $paramStructure): void
     {
         $this->paramStructure = $paramStructure;
     }
+
     public function getParamStructure(): ?string
     {
         return $this->paramStructure;
     }
+
     /**
      * @param array<ExamplePairingObject>|null $examples
      */
@@ -173,6 +207,7 @@ class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         $this->examples = $examples;
     }
+
     /**
      * @return array<ExamplePairingObject>|null
      */
@@ -180,6 +215,10 @@ class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->examples;
     }
+
+    /**
+     * @return \PSX\Record\RecordInterface<mixed>
+     */
     public function toRecord(): \PSX\Record\RecordInterface
     {
         /** @var \PSX\Record\Record<mixed> $record */
@@ -199,6 +238,7 @@ class Method implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('examples', $this->examples);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();
